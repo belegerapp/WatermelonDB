@@ -39,7 +39,8 @@ git worktree add --detach "$WORK" >/dev/null
   else
     git checkout -q --orphan release
   fi
-  git rm -rq --ignore-unmatch . >/dev/null
+  git rm -rfq --ignore-unmatch . >/dev/null
+  git clean -fdxq
   cp -a "$OLDPWD/dist/." .
   git add -A
   git commit -q -m "Build ${TAG} from ${SRC_BRANCH}@${SRC_SHA}"
